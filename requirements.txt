@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+langgraph
+langchain
+langchain-ollama
+langchain-community
+langchain-huggingface
+sentence-transformers
+faiss-cpu
+docling
+
+# Optional — only needed if you switch graph/nodes.py back to Claude:
+# langchain-anthropic
