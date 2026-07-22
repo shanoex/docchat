@@ -2,15 +2,8 @@ import os
 from langchain_ollama import ChatOllama
 from graph.state import AgentState
 
-# Running fully local via Ollama — no API key, no per-token cost.
-# Requires Ollama installed and running (https://ollama.com) with the model pulled:
-#   ollama pull llama3.1
 llm = ChatOllama(model="llama3.1", temperature=0)
 
-# --- To switch back to Claude later, comment the two lines above and use: ---
-# from langchain_anthropic import ChatAnthropic
-# llm = ChatAnthropic(model="claude-sonnet-4-6", temperature=0)
-# (needs ANTHROPIC_API_KEY set in .env and langchain-anthropic installed)
 
 MAX_RETRIES = 2
 
@@ -21,7 +14,7 @@ def retriever_node(state: AgentState) -> dict:
     Action: call the retriever (injected via app state at call-time, see main.py)
     Observation: store retrieved_chunks + metadata in state
     """
-    retriever = state.get("_retriever_ref")  # injected at invoke time
+    retriever = state.get("_retriever_ref")  
     if retriever is None:
         return {
             "retrieved_chunks": [],
