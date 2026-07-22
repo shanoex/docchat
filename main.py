@@ -15,16 +15,15 @@ from graph.build_graph import build_graph
 
 app = FastAPI(title="DocChat", description="Multi-agent RAG document Q&A")
 
-# Allow a local frontend (Streamlit/React on a different port) to call this API.
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # tighten this to your actual frontend URL before deploying publicly
+    allow_origins=["*"],  
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Simple in-memory session store: session_id -> retriever
-# Fine for a demo; swap for Postgres/Redis if you want persistence across restarts.
+
 SESSIONS: dict = {}
 
 _graph = build_graph()
