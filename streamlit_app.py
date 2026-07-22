@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 
-API_URL = "http://localhost:8000"  # change this once deployed
+API_URL = "http://localhost:8000"  
 
 st.set_page_config(page_title="DocChat", page_icon="📄")
 st.title("📄 DocChat — Multi-Agent RAG")
