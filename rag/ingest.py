@@ -5,7 +5,7 @@ from langchain_core.documents import Document
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 
-# Loaded once and reused — downloads models the first time they're called.
+
 _embeddings = None
 _converter = None
 
@@ -42,8 +42,7 @@ def load_and_chunk_with_docling(file_path: str, max_tokens: int = 512):
 
     documents = []
     for i, chunk in enumerate(chunk_iter):
-        # contextualize() prepends heading/section context to the chunk text,
-        # so a table chunk still "knows" which section it belongs to.
+       
         text = chunker.contextualize(chunk)
 
         page_no = None
