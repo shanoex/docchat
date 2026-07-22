@@ -7,9 +7,9 @@ class AgentState(TypedDict):
     """Shared state passed between all nodes in the graph."""
     messages: Annotated[List[BaseMessage], add_messages]
     question: str
-    retrieved_chunks: List[str]      # raw chunk texts from retriever
-    retrieved_metadata: List[dict]   # metadata (page, source) per chunk
-    retrieval_ok: bool               # reflection agent's verdict
-    retry_count: int                 # guards against infinite retry loops
+    retrieved_chunks: List[str]   
+    retrieved_metadata: List[dict]   
+    retrieval_ok: bool            
+    retry_count: int              
     final_answer: str
-    sources: List[dict]              # e.g. [{"page": 3, "source": "file.pdf"}]
+    sources: List[dict]             
