@@ -2,7 +2,7 @@ venv/
 __pycache__/
 *.pyc
 .env
-uploaded_docs/
-vector_stores/
-vector_store/
-.DS_Store
+uploaded_docs/*
+vector_stores/*
+!uploaded_docs/.gitkeep
+!vector_stores/.gitkeep

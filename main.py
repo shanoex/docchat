@@ -79,7 +79,7 @@ async def chat(request: ChatRequest):
         "retry_count": 0,
         "final_answer": "",
         "sources": [],
-        "_retriever_ref": retriever,
+        "retriever": retriever,
     }
 
     result = _graph.invoke(initial_state)

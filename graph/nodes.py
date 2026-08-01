@@ -4,7 +4,6 @@ from graph.state import AgentState
 
 llm = ChatOllama(model="llama3.1", temperature=0)
 
-
 MAX_RETRIES = 2
 
 
@@ -14,7 +13,7 @@ def retriever_node(state: AgentState) -> dict:
     Action: call the retriever (injected via app state at call-time, see main.py)
     Observation: store retrieved_chunks + metadata in state
     """
-    retriever = state.get("_retriever_ref")  
+    retriever = state.get("retriever")
     if retriever is None:
         return {
             "retrieved_chunks": [],
